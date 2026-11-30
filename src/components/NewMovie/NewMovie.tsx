@@ -43,7 +43,8 @@ export const NewMovie: React.FC<Props> = ({ onAdd }) => {
     setCount(count + 1);
   };
 
-  const isFormValid = title && imgUrl && imdbUrl && imdbId;
+  const isFormValid =
+    title.trim() && imgUrl.trim() && imdbUrl.trim() && imdbId.trim();
 
   return (
     <form className="NewMovie" key={count} onSubmit={submitHandler}>
@@ -53,7 +54,7 @@ export const NewMovie: React.FC<Props> = ({ onAdd }) => {
         name="title"
         label="Title"
         value={title}
-        onChange={v => setTitle(v.trim())}
+        onChange={setTitle}
         required
       />
 
@@ -61,14 +62,14 @@ export const NewMovie: React.FC<Props> = ({ onAdd }) => {
         name="description"
         label="Description"
         value={description}
-        onChange={v => setDescription(v.trim())}
+        onChange={setDescription}
       />
 
       <TextField
         name="imgUrl"
         label="Image URL"
         value={imgUrl}
-        onChange={v => setImgUrl(v.trim())}
+        onChange={setImgUrl}
         required
       />
 
@@ -76,7 +77,7 @@ export const NewMovie: React.FC<Props> = ({ onAdd }) => {
         name="imdbUrl"
         label="Imdb URL"
         value={imdbUrl}
-        onChange={v => setImdbUrl(v.trim())}
+        onChange={setImdbUrl}
         required
       />
 
@@ -84,7 +85,7 @@ export const NewMovie: React.FC<Props> = ({ onAdd }) => {
         name="imdbId"
         label="Imdb ID"
         value={imdbId}
-        onChange={v => setImdbId(v.trim())}
+        onChange={setImdbId}
         required
       />
 
