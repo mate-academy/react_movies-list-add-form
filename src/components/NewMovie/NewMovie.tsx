@@ -6,14 +6,16 @@ type Props = {
   onAdd: (movie: Movie) => void;
 };
 
+const getEmptyMovie = (): Movie => ({
+  title: '',
+  description: '',
+  imgUrl: '',
+  imdbUrl: '',
+  imdbId: '',
+});
+
 export const NewMovie = ({ onAdd }: Props) => {
-  const [movie, setMovie] = useState<Movie>({
-    title: '',
-    description: '',
-    imgUrl: '',
-    imdbUrl: '',
-    imdbId: '',
-  });
+  const [movie, setMovie] = useState<Movie>(getEmptyMovie);
 
   const [count, setCount] = useState(0);
 
@@ -46,19 +48,17 @@ export const NewMovie = ({ onAdd }: Props) => {
       description: movie.description.trim(),
     });
 
-    setMovie({
-      title: '',
-      description: '',
-      imgUrl: '',
-      imdbUrl: '',
-      imdbId: '',
-    });
+    setMovie(getEmptyMovie());
 
     setCount(currentCount => currentCount + 1);
   };
 
   return (
-    <form className="NewMovie" key={count} onSubmit={handleSubmit}>
+    <form
+      className="NewMovie"
+      key={count}
+      onSubmit={handleSubmit}
+    >
       <h2 className="title">Add a movie</h2>
 
       <TextField
