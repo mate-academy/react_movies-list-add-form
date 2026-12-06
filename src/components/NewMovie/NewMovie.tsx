@@ -36,8 +36,13 @@ export const NewMovie: React.FC<Props> = ({ onAdd }) => {
       title: title,
     };
 
-    setCount(prev => prev + 1);
     onAdd(newMovie);
+    setDescritption('');
+    setImdbId('');
+    setImdbUrl('');
+    setImgUrl('');
+    setTitle('');
+    setCount(prev => prev + 1);
   };
 
   return (
