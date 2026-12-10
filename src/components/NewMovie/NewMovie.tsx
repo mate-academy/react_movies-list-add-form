@@ -5,6 +5,10 @@ export const NewMovie = () => {
   // Increase the count after successful form submission
   // to reset touched status of all the `Field`s
   const [count] = useState(0);
+  const [description, setDescription] = useState('');
+  const [img, setImg] = useState('');
+  const [url, setUrl] = useState('');
+  const [id, setId] = useState('');
 
   return (
     <form className="NewMovie" key={count}>
@@ -18,13 +22,36 @@ export const NewMovie = () => {
         required
       />
 
-      <TextField name="description" label="Description" value="" />
+      <TextField
+        name="description"
+        label="Description"
+        value={description}
+        onChange={setDescription}
+      />
 
-      <TextField name="imgUrl" label="Image URL" value="" />
+      <TextField
+        name="imgUrl"
+        label="Image URL"
+        value={img}
+        onChange={setImg}
+        required
+      />
 
-      <TextField name="imdbUrl" label="Imdb URL" value="" />
+      <TextField
+        name="imdbUrl"
+        label="Imdb URL"
+        value={url}
+        onChange={setUrl}
+        required
+      />
 
-      <TextField name="imdbId" label="Imdb ID" value="" />
+      <TextField
+        name="imdbId"
+        label="Imdb ID"
+        value={id}
+        onChange={setId}
+        required
+      />
 
       <div className="field is-grouped">
         <div className="control">
