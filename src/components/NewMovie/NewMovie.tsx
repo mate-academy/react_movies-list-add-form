@@ -17,20 +17,32 @@ export const NewMovie: React.FC<Props> = ({ onSubmit }) => {
   const [url, setUrl] = useState('');
   const [id, setId] = useState('');
 
+  const isValid =
+    title.trim() !== '' &&
+    img.trim() !== '' &&
+    url.trim() !== '' &&
+    id.trim() !== '';
+
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
 
-    if (!title || !img || !url || !id) {
+    if (!isValid) {
       return;
     }
 
     onSubmit({
-      title,
-      description,
-      imgUrl: img,
-      imdbUrl: url,
-      imdbId: id,
+      title: title.trim(),
+      description: description.trim(),
+      imgUrl: img.trim(),
+      imdbUrl: url.trim(),
+      imdbId: id.trim(),
     });
+
+    setTitle('');
+    setDescription('');
+    setImg('');
+    setUrl('');
+    setId('');
 
     setCount(count + 1);
   };
@@ -84,6 +96,7 @@ export const NewMovie: React.FC<Props> = ({ onSubmit }) => {
             type="submit"
             data-cy="submit-button"
             className="button is-link"
+            disabled={!isValid}
           >
             Add
           </button>
