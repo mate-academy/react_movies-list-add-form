@@ -18,7 +18,7 @@ export const App = () => {
         <MoviesList movies={movies} />
       </div>
       <div className="sidebar">
-        <NewMovie onSubmit={movie => addMovie(movie)} />
+        <NewMovie onAdd={movie => addMovie(movie)} />
       </div>
     </div>
   );
