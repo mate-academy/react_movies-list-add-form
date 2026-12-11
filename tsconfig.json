@@ -4,6 +4,8 @@
     "src"
   ],
   "compilerOptions": {
-    "sourceMap": false
+    "target": "esnext",
+    "sourceMap": false,
+    "moduleResolution" : "bundler"
   }
 }
