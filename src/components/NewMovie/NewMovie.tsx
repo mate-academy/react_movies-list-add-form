@@ -18,7 +18,9 @@ export const NewMovie: React.FC<Props> = ({ onAdd: onSubmit }) => {
     setTitle(value);
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+
     onSubmit({
       title: title,
       description: description,
@@ -39,11 +41,7 @@ export const NewMovie: React.FC<Props> = ({ onAdd: onSubmit }) => {
     !title.trim() || !imgUrl.trim() || !imdbUrl.trim() || !imdbId.trim();
 
   return (
-    <form
-      className="NewMovie"
-      key={count}
-      onSubmit={event => event.preventDefault()}
-    >
+    <form className="NewMovie" key={count} onSubmit={handleSubmit}>
       <h2 className="title">Add a movie</h2>
 
       <TextField
@@ -91,7 +89,6 @@ export const NewMovie: React.FC<Props> = ({ onAdd: onSubmit }) => {
             type="submit"
             data-cy="submit-button"
             className="button is-link"
-            onSubmit={handleSubmit}
             disabled={isDisabled}
           >
             Add
