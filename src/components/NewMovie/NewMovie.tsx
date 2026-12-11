@@ -17,7 +17,11 @@ export const NewMovie = ({ onAdd }: Props) => {
   const [imdbUrl, setImdbUrl] = useState('');
   const [imdbId, setImdbId] = useState('');
 
-  function submitHandler(event: React.FormEvent<HTMLButtonElement>) {
+  const allIsFilled = [title, imgUrl, imdbUrl, imdbId].every(
+    value => value.trim().length > 0,
+  );
+
+  function submitHandler(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const movie: Movie = {
@@ -27,6 +31,10 @@ export const NewMovie = ({ onAdd }: Props) => {
       imdbUrl,
       imdbId,
     };
+
+    if (!allIsFilled) {
+      return;
+    }
 
     onAdd(movie);
 
@@ -39,7 +47,7 @@ export const NewMovie = ({ onAdd }: Props) => {
   }
 
   return (
-    <form className="NewMovie" key={count}>
+    <form className="NewMovie" key={count} onSubmit={submitHandler}>
       <h2 className="title">Add a movie</h2>
 
       <TextField
@@ -87,8 +95,7 @@ export const NewMovie = ({ onAdd }: Props) => {
             type="submit"
             data-cy="submit-button"
             className="button is-link"
-            onSubmit={submitHandler}
-            disabled={!title}
+            disabled={!allIsFilled}
           >
             Add
           </button>
