@@ -7,9 +7,11 @@ import { Movie } from './types/Movie';
 
 export const App = () => {
   const [movies, setMovies] = useState<Movie[]>(moviesFromServer);
+  const [formKey, setFormKey] = useState(0);
 
   const addMovie = (newMovie: Movie) => {
     setMovies(currentMovies => [...currentMovies, newMovie]);
+    setFormKey(prevKey => prevKey + 1);
   };
 
   return (
@@ -18,7 +20,7 @@ export const App = () => {
         <MoviesList movies={movies} />
       </div>
       <div className="sidebar">
-        <NewMovie onAdd={addMovie} />
+        <NewMovie key={formKey} onAdd={addMovie} />
       </div>
     </div>
   );
