@@ -8,6 +8,7 @@ type Props = {
   placeholder?: string;
   required?: boolean;
   onChange?: (newValue: string) => void;
+  isValid?: (value: string) => boolean;
 };
 
 function getRandomDigits() {
